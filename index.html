@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #2a0000, #050000);
+  color: white;
+}
+
+/* soft cinematic glow */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.85));
+  pointer-events: none;
+}
+
+/* INTRO */
+#intro {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #1a0000, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+  text-align: center;
+}
+
+#intro h1 {
+  font-size: 2rem;
+  color: #ff9bb5;
+  text-shadow: 0 0 20px #ff2e63;
+  animation: fadeIn 2s ease;
+}
+
+#intro p {
+  opacity: 0.6;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #ff2e63;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 20px #ff2e63;
+}
+
+/* LOGIN */
+#loginBox {
+  display: none;
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* MAIN */
+#main {
+  display: none;
+  text-align: center;
+  padding: 40px;
+  max-width: 650px;
+  margin: auto;
+  animation: fadeIn 2s ease;
+}
+
+#main h1 {
+  color: #ff9bb5;
+  text-shadow: 0 0 10px #ff2e63;
+}
+
+#message {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+#finalLine {
+  margin-top: 25px;
+  font-size: 1.2rem;
+  color: #ffb3c6;
+  opacity: 0;
+  transition: 2s ease;
+}
+
+/* floating hearts */
+.floating {
+  position: absolute;
+  animation: floatUp 8s linear forwards;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 6px #ff2e63);
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(110vh) scale(0.8); opacity:1;}
+  100% {transform: translateY(-10vh) scale(1.2); opacity:0;}
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>A Message I Hope You Read Slowly…</h1>
+  <p>take your time ❤️</p>
+  <button onclick="enterSite()">enter</button>
+</div>
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <h2>Enter Password 💌</h2>
+  <input type="password" id="pass" placeholder="password"/>
+  <br/>
+  <button onclick="checkPass()">Open</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <h1>I'm Really Sorry 💔</h1>
+  <p id="message"></p>
+  <div id="finalLine">You really mean the world to me ❤️</div>
+</div>
+
+<script>
+
+const text = `
+I’m sorry for nagging you so much...
+
+I know you were giving your best in everything, and I should’ve been more understanding instead of stressing you out.
+
+I miss you… and I love you baby ❤️
+
+You didn’t deserve pressure from me… you deserved peace, support, and love.
+
+I just want to be better for you… not someone who feels heavy in your life 💔
+`;
+
+function enterSite() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("loginBox").style.display = "block";
+
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.4;
+  music.play().catch(()=>{});
+}
+
+function checkPass() {
+  const p = document.getElementById("pass").value;
+
+  if (p === "hem") {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("main").style.display = "block";
+
+    typeWriter(document.getElementById("message"), text, 35);
+    startHearts();
+
+    setTimeout(() => {
+      document.getElementById("finalLine").style.opacity = 1;
+    }, 6000);
+  } else {
+    alert("Wrong password 💔");
+  }
+}
+
+/* TYPEWRITER */
+function typeWriter(el, text, speed) {
+  let i = 0;
+  el.innerHTML = "";
+
+  function run() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(run, speed);
+    }
+  }
+  run();
+}
+
+/* FLOATING EFFECT */
+function startHearts() {
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.classList.add("floating");
+
+    const items = ["❤️", "🌹", "💖"];
+    el.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (18 + Math.random() * 22) + "px";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 8000);
+  }, 500);
+}
+
+</script>
+
+</body>
+</html>
